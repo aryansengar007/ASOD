@@ -1,42 +1,109 @@
-﻿# Python environments
+
+# ==================================================
+# ASOD - Git Ignore Rules
+# ==================================================
+
+# --------------------------------------------------
+# Python virtual environments
+# --------------------------------------------------
 .venv/
 venv/
 env/
+ENV/
 
+# --------------------------------------------------
 # Python generated files
+# --------------------------------------------------
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Test and tool caches
+# --------------------------------------------------
+# Test and development caches
+# --------------------------------------------------
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
+.tox/
+.nox/
 
-# Local editor and IDE settings
-.vscode/
-.idea/
-
-# Secrets and local environment configuration
+# --------------------------------------------------
+# Secrets and private configuration
+# --------------------------------------------------
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
 
-# Local databases and logs
+# --------------------------------------------------
+# IDE and editor configuration
+# --------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --------------------------------------------------
+# Operating system files
+# --------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --------------------------------------------------
+# Frontend dependencies and generated builds
+# --------------------------------------------------
+node_modules/
+dist/
+build/
+.next/
+.cache/
+
+# --------------------------------------------------
+# Backup and temporary files
+# --------------------------------------------------
+*.backup
+*.bak
+*.tmp
+*.temp
+*.log
+*.backup_*
+*.backup_*.md
+*~
+
+# --------------------------------------------------
+# Local databases
+# --------------------------------------------------
+*.db
 *.sqlite
 *.sqlite3
-*.db
-*.log
 
-# Generated datasets and benchmark outputs
+# --------------------------------------------------
+# Generated datasets and benchmark artifacts
+# --------------------------------------------------
 benchmark/data/
 benchmark/metadata/
 benchmark/reports/
 reports/
 
+# PAN-PC-11 corpus directories
+**/PAN-PC-11/
+**/PAN-PC11/
+**/pan_pc11/
+**/pan-pc-11/
+**/pan-plagiarism-corpus-2011/
+
+# --------------------------------------------------
 # Generated indexes and model artifacts
+# --------------------------------------------------
 *.faiss
 *.npy
 *.npz
@@ -45,28 +112,27 @@ reports/
 *.pickle
 *.index
 
-# Build and temporary directories
-build/
-dist/
-bin/
-tmp/
-temp/
-
-# OS-generated files
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Research scripts with machine-specific PAN-PC-11 paths
-src/similarity/analyze_pan_tfidf_errors.py
-src/similarity/build_pan_tfidf_index.py
-src/similarity/evaluate_pan_tfidf.py
-tests/test_pan_passage_segmentation.py
-tests/test_pan_tfidf_index.py
+# --------------------------------------------------
+# Local PAN-PC-11 research scripts
+# --------------------------------------------------
 benchmark/scripts/build_pan_pc11_metadata.py
 benchmark/scripts/build_pan_relationship_inventory.py
 benchmark/scripts/build_pan_split_manifest.py
 benchmark/scripts/validate_pan_annotation_spans.py
 
-# Local PAN-PC-11 offset verification script
+src/similarity/analyze_pan_tfidf_errors.py
+src/similarity/build_pan_tfidf_index.py
+src/similarity/evaluate_pan_tfidf.py
+
+tests/analyze_matching_block_information.py
+tests/experiment_frequency_weighted_alignment.py
+tests/test_pan_passage_segmentation.py
+tests/test_pan_tfidf_index.py
+
 verify_pan_offsets.py
+
+# --------------------------------------------------
+# Local temporary directories
+# --------------------------------------------------
+tmp/
+temp/
