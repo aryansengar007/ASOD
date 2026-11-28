@@ -86,6 +86,30 @@ def test_compare_endpoint_rejects_unsupported_file():
     assert "unsupported" in response.json()["detail"].lower()
 
 
+def test_compare_endpoint_rejects_empty_txt():
+    files = [
+        ("files", ("first.txt", b"", "text/plain")),
+        ("files", ("second.txt", b"some document text", "text/plain")),
+    ]
+
+    response = client.post("/api/compare", files=files)
+
+    assert response.status_code == 400
+    assert "empty" in response.json()["detail"].lower()
+
+
+def test_compare_endpoint_rejects_pdf_disguised_as_txt():
+    files = [
+        ("files", ("first.txt", b"%PDF-1.7\nFake PDF content", "text/plain")),
+        ("files", ("second.txt", b"some document text", "text/plain")),
+    ]
+
+    response = client.post("/api/compare", files=files)
+
+    assert response.status_code == 400
+    assert "pdf" in response.json()["detail"].lower()
+
+
 def test_compare_endpoint_rejects_oversized_file():
     oversized_content = b"a" * (MAX_FILE_SIZE_BYTES + 1)
 

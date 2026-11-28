@@ -89,13 +89,12 @@ def main():
         expected_regions=1,
     )
 
-    # Several short matching blocks can collectively pass the
-    # minimum matched-token threshold.
+    # Several short matching blocks must not become a near-copy region.
     run_case(
-        "CASE 5 - Combined short blocks",
+        "CASE 5 - Scattered short blocks",
         "a b c d e f g h i",
         "a x c y e z g w i",
-        expected_regions=1,
+        expected_regions=0,
         min_match_tokens=5,
         max_gap_tokens=1,
     )

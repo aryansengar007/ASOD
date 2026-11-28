@@ -209,6 +209,14 @@ def find_near_copy_matches(
         if matched_count < min_match_tokens:
             continue
 
+        longest_block = max(block.size for block in group)
+
+        # Scattered singleton matches can meet the token-count threshold
+        # while providing too little contiguous evidence for a near-copy
+        # region.
+        if longest_block < 2:
+            continue
+
         source_region_count = source_token_end - source_token_start
         target_region_count = target_token_end - target_token_start
 
@@ -228,6 +236,9 @@ def find_near_copy_matches(
 
         similarity = matched_count / denominator if denominator else 0.0
 
+        if similarity < 0.60:
+            continue
+
         results.append(
             {
                 "source_start": (source_base_offset + source_first["start"]),
@@ -235,6 +246,8 @@ def find_near_copy_matches(
                 "target_start": (target_base_offset + target_first["start"]),
                 "target_end": (target_base_offset + target_last["end"]),
                 "matched_token_count": matched_count,
+                "matching_block_count": len(group),
+                "longest_matching_block": longest_block,
                 "source_token_count": source_region_count,
                 "target_token_count": target_region_count,
                 "unmatched_source_tokens": unmatched_source,

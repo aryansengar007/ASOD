@@ -130,3 +130,21 @@ def test_no_overlap_returns_empty_evidence():
     assert results[0]["near_copy_matches"] == []
     assert results[0]["exact_match_count"] == 0
     assert results[0]["near_copy_region_count"] == 0
+
+
+def test_scattered_singleton_matches_do_not_create_near_copy_evidence():
+    documents = [
+        make_document(
+            "source.txt",
+            "alpha one beta two gamma three delta four epsilon",
+        ),
+        make_document(
+            "target.txt",
+            "alpha x beta y gamma z delta q epsilon",
+        ),
+    ]
+
+    results = compare_documents(documents)
+
+    assert results[0]["exact_matches"] == []
+    assert results[0]["near_copy_matches"] == []

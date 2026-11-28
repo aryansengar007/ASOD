@@ -1,9 +1,9 @@
 # ASOD Dataset Acquisition Register
 
 **Project:** Assignment Similarity and Overlap Detector (ASOD)  
-**Register version:** 0.1  
+**Register version:** 0.2
 **Prepared:** 2026-10-28  
-**Status:** Candidate review only — no external dataset has been downloaded, acquired, or incorporated into the benchmark.
+**Status:** PAN-PC-11 is locally available for research retrieval evaluation. RAID and PAN 2025 remain unacquired or access-restricted. No AI-text model/dataset experiment is claimed.
 
 ## Purpose
 
@@ -16,7 +16,7 @@ Track candidate external datasets before acquisition. Record access and use cond
 - **Primary task:** Traditional plagiarism / passage-overlap detection.
 - **Official record:** https://zenodo.org/records/3250095
 - **DOI:** https://doi.org/10.5281/zenodo.3250095
-- **Access status:** Public download listed on Zenodo.
+- **Access status:** Locally available for the existing PAN-PC-11 retrieval experiment; public Zenodo download remains recorded. Redistribution rights remain unresolved.
 - **Use conditions:** Zenodo states the corpus may be used free of charge for research. The record's license field is not clearly populated in the visible metadata; do not assume unrestricted redistribution or commercial use. Re-check the record and accompanying documentation before use.
 - **Published size:** Approximately 1.7 GB compressed across two RAR parts. Extracted size is not yet verified.
 - **Published content/annotation:** Includes automatically inserted and manually produced plagiarism. Exact file layout, encoding, and annotation files must be inspected after acquisition.
@@ -24,7 +24,7 @@ Track candidate external datasets before acquisition. Record access and use cond
 - **Suitability:** Useful traditional baseline; older corpus and not designed for contemporary LLM paraphrasing.
 - **Expected conversion work:** Inventory archive; verify checksums if available; inspect text/annotation structure; parse source–target links and offsets; verify whether offsets are zero-based and exclusive-end; validate spans against decoded text; map labels without changing original annotations; document any conversion loss.
 - **Storage estimate:** At least 1.7 GB for the compressed parts, plus additional space for extraction and normalized copies. Reserve several GB before downloading.
-- **Current decision:** Keep as a primary candidate, pending license/terms review and storage check.
+- **Current decision:** Verified locally and used for retrieval methodology. Keep the persisted index; do not redistribute corpus text or annotations until terms are explicitly resolved.
 - **Source:** Zenodo record and Webis dataset page: https://webis.de/data/pan-pc-11.html
 
 ### DSET-002 — PAN 2025 Generative Plagiarism Detection
@@ -109,7 +109,7 @@ This is a proposed convention, not a claim that these directories or datasets al
 
 | Date | Dataset | Decision/status | Reason / next action |
 |---|---|---|---|
-| 2026-10-28 | PAN-PC-11 | Candidate | Verify terms and inspect file/annotation structure before download. |
+| 2026-11-27 | PAN-PC-11 | Locally available / terms unresolved for redistribution | Metadata and persisted retrieval index are present locally. Record retrieval results only; do not redistribute corpus text. |
 | 2026-10-28 | PAN 2025 Generative Plagiarism | Access restricted | Review research-use/no-redistribution conditions; request access if appropriate; measure actual package size after approval. |
 | 2026-10-28 | RAID | Candidate | Verify underlying dataset terms; define a small, reproducible subset and inspect schema before download. |
 

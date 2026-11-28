@@ -3,7 +3,7 @@
 **Project:** Assignment Similarity and Overlap Detector (ASOD)  
 **Document type:** Research and benchmark specification  
 **Version:** 0.2 — Revised annotation protocol  
-**Status:** Proposed protocol; pending pilot annotation and review
+**Status:** Implemented specification; pilot annotation and independent adjudication remain pending
 
 ## 1. Purpose
 

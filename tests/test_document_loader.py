@@ -1,4 +1,5 @@
 from io import BytesIO
+import zipfile
 
 import pytest
 from docx import Document
@@ -43,6 +44,34 @@ def test_load_txt_handles_utf8_bom():
     assert result.text == "Hello world"
 
 
+def test_load_txt_preserves_leading_whitespace():
+    content = b" \t\r\nA legitimate text document."
+
+    result = load_document("sample.txt", content)
+
+    assert result.text == " \t\r\nA legitimate text document."
+    assert result.char_count == len(content.decode("utf-8"))
+
+
+def test_rejects_txt_containing_null_bytes():
+    with pytest.raises(DocumentLoadError):
+        load_document("binary.txt", b"\x00\x01\x02")
+
+
+def test_rejects_pdf_content_disguised_as_txt():
+    content = b"%PDF-1.7\nFake PDF content"
+
+    with pytest.raises(DocumentLoadError):
+        load_document("document.txt", content)
+
+
+def test_rejects_pdf_signature_after_leading_whitespace():
+    content = b" \t\r\n%PDF-1.7\nFake PDF content"
+
+    with pytest.raises(DocumentLoadError, match="PDF"):
+        load_document("document.txt", content)
+
+
 def test_load_docx_preserves_paragraph_order():
     result = load_document("sample.docx", make_docx_bytes())
 
@@ -81,6 +110,26 @@ def test_rejects_invalid_docx():
         load_document("broken.docx", b"not a valid docx")
 
 
+def test_rejects_plain_zip_renamed_as_docx():
+    buffer = BytesIO()
+
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("readme.txt", "Not a Word document")
+
+    with pytest.raises(DocumentLoadError, match="unreadable"):
+        load_document("renamed.docx", buffer.getvalue())
+
+
+def test_rejects_docx_zip_missing_word_document_part():
+    buffer = BytesIO()
+
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("[Content_Types].xml", "<Types/>")
+
+    with pytest.raises(DocumentLoadError, match="unreadable"):
+        load_document("missing-document.docx", buffer.getvalue())
+
+
 def test_rejects_empty_extracted_text():
     with pytest.raises(DocumentLoadError, match="No readable text"):
         load_document("empty.txt", b" \n\t ")
@@ -93,3 +142,12 @@ def test_removes_client_supplied_directory_from_filename():
     )
 
     assert result.filename == "sample.txt"
+
+
+def test_removes_control_characters_from_filename():
+    result = load_document(
+        "sample\u0001name.txt",
+        b"Some document text",
+    )
+
+    assert result.filename == "samplename.txt"

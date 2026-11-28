@@ -24,10 +24,29 @@ def _safe_filename(filename: str) -> str:
         raise DocumentLoadError("A valid filename is required.")
 
     # Remove any directory components supplied by the client.
-    return filename.replace("\\", "/").rsplit("/", 1)[-1]
+    safe_name = filename.replace("\\", "/").rsplit("/", 1)[-1]
+    safe_name = re.sub(r"[\x00-\x1f\x7f]", "", safe_name).strip()
+
+    if not safe_name:
+        raise DocumentLoadError("A valid filename is required.")
+
+    return safe_name
 
 
 def _extract_txt(content: bytes) -> str:
+    if b"\x00" in content:
+        raise DocumentLoadError("The TXT file contains NUL bytes.")
+
+    signature_prefix = content
+    if signature_prefix.startswith(b"\xef\xbb\xbf"):
+        signature_prefix = signature_prefix[3:]
+    signature_prefix = signature_prefix.lstrip(b" \t\r\n")
+
+    if signature_prefix.startswith(b"%PDF-"):
+        raise DocumentLoadError(
+            "The TXT file appears to contain PDF document data."
+        )
+
     try:
         # utf-8-sig also handles UTF-8 files containing a BOM.
         return content.decode("utf-8-sig")

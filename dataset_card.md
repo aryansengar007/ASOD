@@ -2,8 +2,8 @@
 
 **Project:** Assignment Similarity and Overlap Detector (ASOD)  
 **Document version:** 0.1  
-**Status:** Initial specification — benchmark construction in progress  
-**Last updated:** 26 October 2026
+**Status:** Benchmark construction in progress; PAN-PC-11 retrieval metadata and persisted index are locally available
+**Last updated:** 27 November 2026
 
 ## 1. Dataset Overview
 
@@ -14,7 +14,7 @@ The ASOD benchmark is being designed to evaluate two distinct tasks in academic 
 
 These tasks will be evaluated independently. Textual similarity alone does not establish plagiarism, and an AI-text detector's prediction does not establish authorship.
 
-**Current implementation status:** The metadata contains one initial document record (`DOC_0001`). A temporary text fixture has been used to test character-offset validation. No substantial research dataset or validated benchmark has been established yet.
+**Current implementation status:** Live overlap fixtures and PAN-PC-11 metadata/evaluation tooling are present. The document-level PAN-PC-11 validation baseline has been reproduced, and a three-target passage-level smoke test completed. Full passage-level validation was not run because its measured-throughput estimate is approximately 234 hours. The corpus is not a confirmed-negative benchmark, and no AI-text benchmark is established. `DOC_0001` remains a temporary test fixture and is not evidence.
 
 ## 2. Intended Uses
 
